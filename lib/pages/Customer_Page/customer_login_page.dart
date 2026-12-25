@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'customer_signup_page.dart';
 import '../Provider_Page/provider_login_page.dart';
-import 'dashboard_page.dart';
+import 'customer_dashboard_page.dart';
 
 class CustomerLoginPage extends StatefulWidget {
   const CustomerLoginPage({super.key});
@@ -36,7 +36,7 @@ class _CustomerLoginPageState extends State<CustomerLoginPage> {
 
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => const DashboardPage()),
+      MaterialPageRoute(builder: (context) => const CustomerDashboardPage()),
     );
   }
 

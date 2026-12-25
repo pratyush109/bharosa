@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'provider_personal_info_page.dart';
 import '../Customer_Page/customer_login_page.dart';
-import '../Customer_Page/dashboard_page.dart';
+import '../Provider_Page/provider_dashboard_page.dart';
 
 class ProviderLoginPage extends StatefulWidget {
   const ProviderLoginPage({super.key});
@@ -26,7 +26,7 @@ final TextEditingController passwordController = TextEditingController();
 
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => const DashboardPage()),
+      MaterialPageRoute(builder: (context) => const ProviderDashboardPage()),
     );
   }
 
