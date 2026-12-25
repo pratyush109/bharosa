@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'provider_professional_info_page.dart';
 
@@ -14,7 +14,8 @@ class _ProviderPersonalInfoScreenState extends State<ProviderPersonalInfoPage> {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController mobileController = TextEditingController();
-
+  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController confirmPasswordController = TextEditingController();
   final Color bharosaBlue = const Color(0xFF2455D6);
 
   final _formKey = GlobalKey<FormState>();
@@ -41,6 +42,8 @@ class _ProviderPersonalInfoScreenState extends State<ProviderPersonalInfoPage> {
     nameController.dispose();
     emailController.dispose();
     mobileController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
 
     super.dispose();
   }
@@ -143,8 +146,41 @@ class _ProviderPersonalInfoScreenState extends State<ProviderPersonalInfoPage> {
                     isMobile: true,
                   ),
 
-                  const SizedBox(height: 25),
+_gap,
+                  
 
+const Text(
+  'Password',
+  style: TextStyle(fontWeight: FontWeight.bold),
+),
+
+ProviderTextFormFieldWidget(
+  controller: passwordController,
+  hintText: 'Enter your password',
+  errorText: 'Please enter your password',
+  prefixIcon: Icons.lock_outline,
+    isPassword: true,
+),
+
+_gap,
+
+const Text(
+  'Confirm Password',
+  style: TextStyle(fontWeight: FontWeight.bold),
+),
+
+_gap,
+
+ProviderTextFormFieldWidget(
+  controller: confirmPasswordController,
+  hintText: 'Confirm your password',
+  errorText: 'Please confirm your password',
+  prefixIcon: Icons.lock_outline,
+  isConfirmPassword: true,
+  passwordController: passwordController,
+    isPassword: true,
+),
+  const SizedBox(height: 25),
                   SizedBox(
                     width: double.infinity,
                     height: 48,
@@ -228,6 +264,10 @@ class ProviderTextFormFieldWidget extends StatelessWidget {
     this.keyboardType = TextInputType.text,
     this.isMobile = false,
     this.isEmail = false,
+    this.isConfirmPassword = false,
+    this.passwordController,
+    this.isPassword = false,
+    
   });
 
   final TextEditingController controller;
@@ -237,18 +277,22 @@ class ProviderTextFormFieldWidget extends StatelessWidget {
   final TextInputType keyboardType;
   final bool isMobile;
   final bool isEmail;
+  final bool isConfirmPassword;
+  final TextEditingController? passwordController;
+  final bool isPassword;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       controller: controller,
       keyboardType: keyboardType,
+      obscureText: isPassword,
 
       decoration: InputDecoration(
         hintText: hintText,
 
         // Icon
-        prefixIcon: Icon(prefixIcon, color: const Color(0xFF2455D6)),
+          prefixIcon: Icon(prefixIcon),
 
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(13),
@@ -274,7 +318,9 @@ class ProviderTextFormFieldWidget extends StatelessWidget {
             !RegExp(r'^[^@]+@[^@]+\.[^@]+$').hasMatch(value.trim())) {
           return 'Please enter a valid email address';
         }
-
+      if (isConfirmPassword && value != passwordController?.text) {
+  return 'Passwords do not match';
+}
         return null;
       },
     );

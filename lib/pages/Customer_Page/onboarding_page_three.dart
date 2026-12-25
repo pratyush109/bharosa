@@ -1,5 +1,5 @@
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'customer_login_page.dart';
 
 class OnboardingScreenThree extends StatelessWidget {

@@ -1,5 +1,4 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'customer_signup_page.dart';
 import '../Provider_Page/provider_login_page.dart';
@@ -9,16 +8,13 @@ class CustomerLoginPage extends StatefulWidget {
   const CustomerLoginPage({super.key});
 
   @override
-  State<CustomerLoginPage> createState() =>
-      _CustomerLoginPageState();
+  State<CustomerLoginPage> createState() => _CustomerLoginPageState();
 }
 
 class _CustomerLoginPageState extends State<CustomerLoginPage> {
+  final TextEditingController emailController = TextEditingController();
 
-
-  final TextEditingController mobileController =
-      TextEditingController();
-
+  final TextEditingController passwordController = TextEditingController();
 
   final _formKey = GlobalKey<FormState>();
 
@@ -30,23 +26,19 @@ class _CustomerLoginPageState extends State<CustomerLoginPage> {
 
   @override
   void dispose() {
-    mobileController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
     super.dispose();
   }
 
-
-  void sendOtp() {
-
+  void login() {
     if (!_formKey.currentState!.validate()) return;
 
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => const DashboardPage(),
-      ),
+      MaterialPageRoute(builder: (context) => const DashboardPage()),
     );
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -65,10 +57,8 @@ class _CustomerLoginPageState extends State<CustomerLoginPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
 
                 children: [
-
                   const SizedBox(height: 60),
 
-           
                   Row(
                     children: [
                       Image.asset(
@@ -93,15 +83,11 @@ class _CustomerLoginPageState extends State<CustomerLoginPage> {
 
                   const Text(
                     'Continue to your account',
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                   ),
 
                   _gap,
 
-              
                   Container(
                     height: 50,
                     padding: const EdgeInsets.all(5),
@@ -113,13 +99,9 @@ class _CustomerLoginPageState extends State<CustomerLoginPage> {
 
                     child: Row(
                       children: [
-                        Expanded(
-                          child: roleButton('Customer'),
-                        ),
+                        Expanded(child: roleButton('Customer')),
 
-                        Expanded(
-                          child: roleButton('Provider'),
-                        ),
+                        Expanded(child: roleButton('Provider')),
                       ],
                     ),
                   ),
@@ -127,52 +109,71 @@ class _CustomerLoginPageState extends State<CustomerLoginPage> {
                   _gap,
 
                   const Text(
-                    'Mobile Number',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                    ),
+                    'Email Address',
+                    style: TextStyle(fontWeight: FontWeight.bold),
                   ),
 
                   const SizedBox(height: 10),
 
                   CustomerTextFormFieldWidget(
-                    controller: mobileController,
-                    hintText: 'Enter your mobile number',
-                    errorText: 'Please enter a valid 10-digit mobile number',
-                    keyboardType: TextInputType.phone,
+                    controller: emailController,
+                    hintText: 'Enter your email address',
+                    errorText: 'Please enter a valid email',
+                    keyboardType: TextInputType.emailAddress,
+                    prefixIcon: Icons.email_outlined,
+                    isEmail: true,
                   ),
 
                   const SizedBox(height: 22),
 
-      
+
+                  
+                  const Text(
+                    'Password',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  CustomerTextFormFieldWidget(
+                    controller: passwordController,
+                    hintText: 'Enter your password',
+                    errorText: 'Please enter your password',
+                    keyboardType: TextInputType.visiblePassword,
+                    prefixIcon: Icons.lock_outline,
+                  
+                  ),
+ 
+ Align(alignment: Alignment.centerRight,
+ child: TextButton(
+  onPressed:(){
+
+  },
+  child: const Text('Forgot Password?', style: TextStyle(color: Color(0xFF2455D6),
+  fontWeight: FontWeight.bold,
+  ),)
+ )
+ ),
+                  const SizedBox(height: 22),
+
                   CustomerButtonWidget(
-                    text: 'Send OTP',
-                    onPressed: sendOtp,
+                    text: 'Login',
+                    onPressed: login,
                     buttonColor: bharosaBlue,
                   ),
 
                   _gap,
 
-      
                   const Row(
                     children: [
-                      Expanded(
-                        child: Divider(),
-                      ),
+                      Expanded(child: Divider()),
 
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 12),
-                        child: Text(
-                          'OR',
-                          style: TextStyle(
-                            color: Colors.grey,
-                          ),
-                        ),
+                        child: Text('OR', style: TextStyle(color: Colors.grey)),
                       ),
 
-                      Expanded(
-                        child: Divider(),
-                      ),
+                      Expanded(child: Divider()),
                     ],
                   ),
 
@@ -181,7 +182,7 @@ class _CustomerLoginPageState extends State<CustomerLoginPage> {
                   SizedBox(
                     width: double.infinity,
                     height: 48,
-//
+                    //
                     child: OutlinedButton.icon(
                       onPressed: () {},
 
@@ -206,22 +207,17 @@ class _CustomerLoginPageState extends State<CustomerLoginPage> {
                     mainAxisAlignment: MainAxisAlignment.center,
 
                     children: [
-
                       const Text(
                         'New to Bharosa? ',
-                        style: TextStyle(
-                          color: Colors.grey,
-                        ),
+                        style: TextStyle(color: Colors.grey),
                       ),
 
                       TextButton(
                         onPressed: () {
-
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) =>
-                                  const CustomerSignupPage(),
+                              builder: (context) => const CustomerSignupPage(),
                             ),
                           );
                         },
@@ -248,75 +244,62 @@ class _CustomerLoginPageState extends State<CustomerLoginPage> {
   }
 
   Widget roleButton(String role) {
-
     bool isSelected = selectedRole == role;
 
     return ElevatedButton(
       onPressed: () {
-
         if (role == 'Provider') {
-
           Navigator.push(
             context,
-            MaterialPageRoute(
-              builder: (context) => const ProviderLoginPage(),
-            ),
+            MaterialPageRoute(builder: (context) => const ProviderLoginPage()),
           );
-
         } else {
-
           setState(() {
             selectedRole = 'Customer';
           });
-
         }
       },
 
       style: ElevatedButton.styleFrom(
-        backgroundColor:
-            isSelected ? Colors.white : Colors.transparent,
+        backgroundColor: isSelected ? Colors.white : Colors.transparent,
 
-        foregroundColor:
-            isSelected ? bharosaBlue : Colors.blueGrey,
+        foregroundColor: isSelected ? bharosaBlue : Colors.blueGrey,
 
         elevation: 0,
 
         shadowColor: Colors.transparent,
 
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
 
-      child: Text(
-        role,
-        style: const TextStyle(
-          fontWeight: FontWeight.bold,
-        ),
-      ),
+      child: Text(role, style: const TextStyle(fontWeight: FontWeight.bold)),
     );
   }
 }
 
-
 class CustomerTextFormFieldWidget extends StatelessWidget {
-
   const CustomerTextFormFieldWidget({
     super.key,
     required this.controller,
     required this.hintText,
     required this.errorText,
     required this.keyboardType,
+    required this.prefixIcon,
+    this.isEmail = false,
+    this.isPassword = false,
+
   });
 
   final TextEditingController controller;
   final String hintText;
   final String errorText;
   final TextInputType keyboardType;
+    final IconData prefixIcon;
+  final bool isEmail;
+  final bool isPassword;
 
   @override
   Widget build(BuildContext context) {
-
     return TextFormField(
       controller: controller,
       keyboardType: keyboardType,
@@ -324,34 +307,30 @@ class CustomerTextFormFieldWidget extends StatelessWidget {
       decoration: InputDecoration(
         hintText: hintText,
 
-        prefixIcon: const Icon(
-          Icons.phone_android,
+      prefixIcon: Icon(prefixIcon),
+      
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(13),
         ),
 
- 
-    enabledBorder: OutlineInputBorder(
+        enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(13),
-          borderSide: const BorderSide(
-            color: Colors.grey,
-          ),
+          borderSide: const BorderSide(color: Colors.grey),
         ),
 
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(13),
-          borderSide: const BorderSide(
-            color: Color(0xFF2455D6),
-          ),
+          borderSide: const BorderSide(color: Color(0xFF2455D6)),
         ),
       ),
 
-     
       validator: (value) {
-
         if (value == null || value.trim().isEmpty) {
-          return 'Please enter your mobile number';
+          return errorText;
         }
 
-        if (!RegExp(r'^[0-9]{10}$').hasMatch(value.trim())) {
+        if (isEmail && 
+        !RegExp(r'^[^@]+@[^@]+\.[^@]+$').hasMatch(value.trim())) {
           return errorText;
         }
 
@@ -361,9 +340,7 @@ class CustomerTextFormFieldWidget extends StatelessWidget {
   }
 }
 
-
 class CustomerButtonWidget extends StatelessWidget {
-
   const CustomerButtonWidget({
     super.key,
     required this.text,
@@ -377,22 +354,17 @@ class CustomerButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return SizedBox(
       width: double.infinity,
       height: 48,
 
       child: ElevatedButton(
-
         style: ElevatedButton.styleFrom(
           backgroundColor: buttonColor,
           foregroundColor: Colors.white,
           elevation: 5,
 
-          textStyle: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-          ),
+          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
 
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(13),

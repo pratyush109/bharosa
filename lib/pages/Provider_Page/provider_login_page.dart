@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'provider_personal_info_page.dart';
 import '../Customer_Page/customer_login_page.dart';
@@ -12,7 +12,8 @@ class ProviderLoginPage extends StatefulWidget {
 }
 
 class _ProviderLoginScreenState extends State<ProviderLoginPage> {
-  final TextEditingController mobileController = TextEditingController();
+ final TextEditingController emailController = TextEditingController();
+final TextEditingController passwordController = TextEditingController();
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
@@ -20,7 +21,7 @@ class _ProviderLoginScreenState extends State<ProviderLoginPage> {
 
   final _gap = const SizedBox(height: 10);
 
-  void sendOtp() {
+  void login() {
     if (!_formKey.currentState!.validate()) return;
 
     Navigator.push(
@@ -31,7 +32,8 @@ class _ProviderLoginScreenState extends State<ProviderLoginPage> {
 
   @override
   void dispose() {
-    mobileController.dispose();
+  emailController.dispose();
+passwordController.dispose();
     super.dispose();
   }
 
@@ -101,25 +103,59 @@ class _ProviderLoginScreenState extends State<ProviderLoginPage> {
                   const SizedBox(height: 35),
 
                   const Text(
-                    'Mobile Number',
+                    'Email Address',
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
 
                   _gap,
 
                   ProviderTextFormFieldWidget(
-                    controller: mobileController,
-                    hintText: 'Enter your mobile number',
-                    errorText: 'Please enter your mobile number',
-                    keyboardType: TextInputType.phone,
+                    controller: emailController,
+                    hintText: 'Enter your email address ',
+                    errorText: 'Please enter your  email address',
+                    keyboardType: TextInputType.emailAddress,
+                    prefixIcon : Icons.email_outlined,
                   ),
 
-                  const SizedBox(height: 25),
+                  const SizedBox(height: 20),
+
+                    const Text(
+                    'Password',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+
+                  _gap,
+
+                  ProviderTextFormFieldWidget(
+                    controller: passwordController,
+                    hintText: 'Enter your password',
+                    errorText: 'Please enter your  password',
+                    
+                    prefixIcon : Icons.lock_outlined,
+                    isPassword: true,
+                  ),
+
+                 
+                 
+ Align(alignment: Alignment.centerRight,
+ child: TextButton(
+  onPressed:(){
+
+  },
+  child: const Text('Forgot Password?', style: TextStyle(color: Color(0xFF2455D6),
+  fontWeight: FontWeight.bold,
+  ),)
+ )
+ ),
+                 
+                  const SizedBox(height: 20),
+
+                  
 
                   SizedBox(
                     height: 50,
 
-                    child: ProviderButtonWidget(text: 'Send OTP', onPressed: sendOtp),
+                    child: ProviderButtonWidget(text: 'Login', onPressed: login),
                   ),
 
                   const SizedBox(height: 20),
@@ -271,23 +307,28 @@ class ProviderTextFormFieldWidget extends StatelessWidget {
     required this.hintText,
     required this.errorText,
     this.keyboardType = TextInputType.text,
+    this.prefixIcon,
+    this.isPassword = false,
   });
 
   final TextEditingController controller;
   final String hintText;
   final String errorText;
   final TextInputType keyboardType;
+  final IconData? prefixIcon;
+  final bool isPassword;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       controller: controller,
       keyboardType: keyboardType,
+      obscureText: isPassword,
 
       decoration: InputDecoration(
         hintText: hintText,
 
-        prefixIcon: const Icon(Icons.phone_android),
+         prefixIcon: Icon(prefixIcon),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(13),
           borderSide: const BorderSide(color: Colors.grey),
@@ -304,9 +345,6 @@ class ProviderTextFormFieldWidget extends StatelessWidget {
           return errorText;
         }
 
-        if (!RegExp(r'^[0-9]{10}$').hasMatch(value.trim())) {
-          return 'Enter a valid 10-digit mobile number';
-        }
 
         return null;
       },

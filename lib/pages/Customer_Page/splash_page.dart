@@ -1,5 +1,5 @@
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'onboarding_page.dart';
 
 class SplashScreen extends StatelessWidget {

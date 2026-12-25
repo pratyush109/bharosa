@@ -1,5 +1,5 @@
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'application_submitted_page.dart';
 
 class ProviderProfessionalInfoPage extends StatefulWidget {

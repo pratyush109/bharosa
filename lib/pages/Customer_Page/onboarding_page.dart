@@ -1,6 +1,6 @@
 
 import 'package:bharosa/pages/Customer_Page/onboarding_page_two.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class OnboardingPage extends StatelessWidget {
   const OnboardingPage({super.key});
