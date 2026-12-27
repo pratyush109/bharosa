@@ -9,7 +9,6 @@ class HomePage extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-         
             Container(
               width: double.infinity,
               height: 280,
@@ -129,6 +128,7 @@ class HomePage extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(height: 15),
 
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -218,7 +218,6 @@ class HomePage extends StatelessWidget {
               ),
             ),
 
-         
             const Padding(
               padding: EdgeInsets.all(20),
               child: Align(
@@ -229,8 +228,8 @@ class HomePage extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(height: 15),
 
-  
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Card(
@@ -354,7 +353,6 @@ class HomePage extends StatelessWidget {
                         ],
                       ),
 
-                 
                       const SizedBox(height: 15),
 
                       SizedBox(
@@ -390,198 +388,186 @@ class HomePage extends StatelessWidget {
               ),
             ),
 
-
-          // AI Service Assistant Card
-Padding(
-  padding: const EdgeInsets.symmetric(horizontal: 20),
-  child: Card(
-    color: Colors.white,
-    child: Padding(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              const Icon(
-                Icons.auto_awesome,
-                size: 40,
-                color: Color(0xFF2455D6),
-              ),
-
-              const SizedBox(width: 15),
-
-              const Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'AI Problem Diagnosis',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-
-                    SizedBox(height: 5),
-
-                    Text(
-                      'Upload a photo and find the right service.',
-                      style: TextStyle(fontSize: 13),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 20),
-
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton.icon(
-              onPressed: () {},
-              icon: const Icon(
-                Icons.camera_alt,
+            const SizedBox(height: 15),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Card(
                 color: Colors.white,
-              ),
-              label: const Text('Identify the Problem'),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF2455D6),
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.auto_awesome,
+                            size: 40,
+                            color: Color(0xFF2455D6),
+                          ),
+
+                          const SizedBox(width: 15),
+
+                          const Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'AI Problem Diagnosis',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+
+                                SizedBox(height: 5),
+
+                                Text(
+                                  'Upload a photo and find the right service.',
+                                  style: TextStyle(fontSize: 13),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      const SizedBox(height: 20),
+
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton.icon(
+                          onPressed: () {},
+                          icon: const Icon(
+                            Icons.camera_alt,
+                            color: Colors.white,
+                          ),
+                          label: const Text('Identify the Problem'),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFF2455D6),
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
-      ),
-    ),
-  ),
-),
 
-           
             const Padding(
               padding: EdgeInsets.all(20),
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'Top Professionals',
+                  'Top Professionals Near Me',
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
               ),
             ),
 
-            // First Professional
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(15),
-                child: Row(
-                  children: [
-                    const CircleAvatar(
-                      radius: 30,
-                      backgroundColor: Color(0xFF2455D6),
-                      child: Icon(Icons.person, color: Colors.white),
-                    ),
-                    const SizedBox(width: 15),
-                    const Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Rajesh Sharma',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        SizedBox(height: 5),
-                        Text('Plumber'),
-                        SizedBox(height: 5),
-                        Row(
-                          children: [
-                            Icon(Icons.star, color: Colors.orange, size: 18),
-                            Text('4.8'),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ],
+            const SizedBox(height: 15),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Card(
+                color: Colors.white,
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: const BorderSide(color: Color(0xFFDDDDDD), width: 1),
                 ),
-              ),
-            ),
-
-            // Second Professional
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(15),
-                child: Row(
-                  children: [
-                    const CircleAvatar(
-                      radius: 30,
-                      backgroundColor: Color(0xFF2455D6),
-                      child: Icon(Icons.person, color: Colors.white),
-                    ),
-                    const SizedBox(width: 15),
-                    const Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Suresh Thapa',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                          ),
+                child: Padding(
+                  padding: const EdgeInsets.all(15),
+                  child: Row(
+                    children: [
+                      const CircleAvatar(
+                        radius: 30,
+                        backgroundColor: Color(0xFF2455D6),
+                        child: Icon(
+                          Icons.person,
+                          color: Colors.white,
+                          size: 30,
                         ),
-                        SizedBox(height: 5),
-                        Text('Electrician'),
-                        SizedBox(height: 5),
-                        Row(
+                      ),
+
+                      const SizedBox(width: 12),
+
+                      const Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Icon(Icons.star, color: Colors.orange, size: 18),
-                            Text('4.7'),
+                            Row(
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    'Rajesh Sharma',
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                                SizedBox(width: 4),
+                                Icon(
+                                  Icons.verified,
+                                  color: Color(0xFF2455D6),
+                                  size: 17,
+                                ),
+                              ],
+                            ),
+
+                            SizedBox(height: 5),
+
+                            Text(
+                              'Verified Plumber',
+                              style: TextStyle(fontSize: 13),
+                            ),
+
+                            SizedBox(height: 5),
+
+                            Text(
+                              '9 yrs experience',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.grey,
+                              ),
+                            ),
                           ],
                         ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
+                      ),
 
-            // Third Professional
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(15),
-                child: Row(
-                  children: [
-                    const CircleAvatar(
-                      radius: 30,
-                      backgroundColor: Color(0xFF2455D6),
-                      child: Icon(Icons.person, color: Colors.white),
-                    ),
-                    const SizedBox(width: 15),
-                    const Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Amit Gurung',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
+                      const SizedBox(width: 8),
+
+                      const Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(Icons.star, color: Colors.orange, size: 18),
+                              Text(
+                                '4.8',
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
+                            ],
                           ),
-                        ),
-                        SizedBox(height: 5),
-                        Text('Carpenter'),
-                        SizedBox(height: 5),
-                        Row(
-                          children: [
-                            Icon(Icons.star, color: Colors.orange, size: 18),
-                            Text('4.9'),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ],
+
+                          SizedBox(height: 30),
+
+                          Text(
+                            'Rs. 850',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              color: Color(0xFF2455D6),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
