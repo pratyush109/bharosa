@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 
 class HomePage extends StatelessWidget {
@@ -10,7 +9,7 @@ class HomePage extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Header
+         
             Container(
               width: double.infinity,
               height: 280,
@@ -116,7 +115,6 @@ class HomePage extends StatelessWidget {
               ),
             ),
 
-            // Explore Our Services Heading
             const Padding(
               padding: EdgeInsets.all(20),
               child: Align(
@@ -132,7 +130,6 @@ class HomePage extends StatelessWidget {
               ),
             ),
 
-            // Services
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
@@ -221,7 +218,7 @@ class HomePage extends StatelessWidget {
               ),
             ),
 
-            // Active Booking Heading
+         
             const Padding(
               padding: EdgeInsets.all(20),
               child: Align(
@@ -233,7 +230,7 @@ class HomePage extends StatelessWidget {
               ),
             ),
 
-            // Active Booking Card
+  
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Card(
@@ -248,7 +245,6 @@ class HomePage extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                     
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -258,7 +254,6 @@ class HomePage extends StatelessWidget {
                               fontSize: 15,
                               color: Colors.black,
                               fontWeight: FontWeight.bold,
-                              
                             ),
                           ),
 
@@ -285,100 +280,97 @@ class HomePage extends StatelessWidget {
 
                       const SizedBox(height: 14),
 
-            
-Row(
-  children: [
-    const CircleAvatar(
-      radius: 30,
-      backgroundColor: Color(0xFF2455D6),
-      child: Icon(
-        Icons.person,
-        color: Colors.white,
-        size: 30,
-      ),
-    ),
+                      Row(
+                        children: [
+                          const CircleAvatar(
+                            radius: 30,
+                            backgroundColor: Color(0xFF2455D6),
+                            child: Icon(
+                              Icons.person,
+                              color: Colors.white,
+                              size: 30,
+                            ),
+                          ),
 
-    const SizedBox(width: 12),
+                          const SizedBox(width: 12),
 
-    const Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Plumbing Service',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+                          const Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Plumbing Service',
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
 
-        SizedBox(height: 5),
+                              SizedBox(height: 5),
 
-        Row(
-          children: [
-            Text(
-              'Rajesh Sharma',
-              style: TextStyle(fontSize: 14),
-            ),
-            SizedBox(width: 5),
-            Icon(
-              Icons.verified,
-              color: Color(0xFF2455D6),
-              size: 17,
-            ),
-          ],
-        ),
-      ],
-    ),
-  ],
-),
+                              Row(
+                                children: [
+                                  Text(
+                                    'Rajesh Sharma',
+                                    style: TextStyle(fontSize: 14),
+                                  ),
+                                  SizedBox(width: 5),
+                                  Icon(
+                                    Icons.verified,
+                                    color: Color(0xFF2455D6),
+                                    size: 17,
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
 
-
-
-                   
-                     
-
-const SizedBox(height: 15),
-
-
-const Row(
-  children: [
-    Icon(Icons.calendar_today, size: 18,  color: Color(0xFF2455D6),),
-    SizedBox(width: 8),
-    Text('28 December 2026, 10:00 AM'),
-  ],
-),
-
-const SizedBox(height: 10),
-
-
-const Row(
-  children: [
-    Icon(Icons.location_on_outlined, size: 18,  color: Color(0xFF2455D6),),
-    SizedBox(width: 8),
-    Text('Lazimpat, Kathmandu'),
-  ],
-),
-
-                      const SizedBox(height: 10),
                       const SizedBox(height: 15),
 
-SizedBox(
-  width: double.infinity,
-  child: ElevatedButton(
-    onPressed: () {
-  
-    },
-    style: ElevatedButton.styleFrom(
-      backgroundColor: const Color(0xFF2455D6),
-      foregroundColor: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
-      ),
-    ),
-    child: const Text('View Booking Details'),
-  ),
-),
+                      const Row(
+                        children: [
+                          Icon(
+                            Icons.calendar_today,
+                            size: 18,
+                            color: Color(0xFF2455D6),
+                          ),
+                          SizedBox(width: 8),
+                          Text('28 December 2026, 10:00 AM'),
+                        ],
+                      ),
 
+                      const SizedBox(height: 10),
+
+                      const Row(
+                        children: [
+                          Icon(
+                            Icons.location_on_outlined,
+                            size: 18,
+                            color: Color(0xFF2455D6),
+                          ),
+                          SizedBox(width: 8),
+                          Text('Lazimpat, Kathmandu'),
+                        ],
+                      ),
+
+                 
+                      const SizedBox(height: 15),
+
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          onPressed: () {},
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFF2455D6),
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                          ),
+                          child: const Text('View Booking Details'),
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -387,51 +379,88 @@ SizedBox(
 
             const SizedBox(height: 20),
 
-            // AI Service Assistant Heading
             const Padding(
               padding: EdgeInsets.all(20),
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'AI Service Assistant',
+                  'Find the right service with AI',
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
               ),
             ),
 
-            // AI Service Assistant Card
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    children: const [
-                      Icon(
-                        Icons.camera_alt,
-                        size: 45,
-                        color: Color(0xFF2455D6),
+
+          // AI Service Assistant Card
+Padding(
+  padding: const EdgeInsets.symmetric(horizontal: 20),
+  child: Card(
+    color: Colors.white,
+    child: Padding(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              const Icon(
+                Icons.auto_awesome,
+                size: 40,
+                color: Color(0xFF2455D6),
+              ),
+
+              const SizedBox(width: 15),
+
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'AI Problem Diagnosis',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
                       ),
-                      SizedBox(height: 10),
-                      Text(
-                        'Identify Your Home Problem',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      SizedBox(height: 8),
-                      Text(
-                        'Upload a photo and get service suggestions.',
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
-                  ),
+                    ),
+
+                    SizedBox(height: 5),
+
+                    Text(
+                      'Upload a photo and find the right service.',
+                      style: TextStyle(fontSize: 13),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 20),
+
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton.icon(
+              onPressed: () {},
+              icon: const Icon(
+                Icons.camera_alt,
+                color: Colors.white,
+              ),
+              label: const Text('Identify the Problem'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF2455D6),
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
                 ),
               ),
             ),
+          ),
+        ],
+      ),
+    ),
+  ),
+),
 
-            // Top Professionals Heading
+           
             const Padding(
               padding: EdgeInsets.all(20),
               child: Align(
