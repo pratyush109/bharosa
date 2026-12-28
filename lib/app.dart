@@ -9,6 +9,8 @@ class Myapp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: SplashScreen(),
+      theme:  ThemeData(fontFamily: 'Poppins'),
+      
       );
   }
 }
