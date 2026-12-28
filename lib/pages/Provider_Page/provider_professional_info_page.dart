@@ -1,5 +1,6 @@
 
 import 'package:material_ui/material_ui.dart';
+
 import 'application_submitted_page.dart';
 
 class ProviderProfessionalInfoPage extends StatefulWidget {
@@ -21,32 +22,17 @@ class ProviderProfessionalInfoPage extends StatefulWidget {
 
 class _ProviderProfessionalInfoScreenState
     extends State<ProviderProfessionalInfoPage> {
-
-
-  final TextEditingController categoryController =
-      TextEditingController();
-
-  final TextEditingController experienceController =
-      TextEditingController();
-
-  final TextEditingController skillsController =
-      TextEditingController();
-
-  final TextEditingController descriptionController =
-      TextEditingController();
-
-  final TextEditingController locationController =
-      TextEditingController();
+  final TextEditingController categoryController = TextEditingController();
+  final TextEditingController experienceController = TextEditingController();
+  final TextEditingController skillsController = TextEditingController();
+  final TextEditingController descriptionController = TextEditingController();
+  final TextEditingController locationController = TextEditingController();
 
   final Color bharosaBlue = const Color(0xFF2455D6);
 
   final _formKey = GlobalKey<FormState>();
 
-  final _gap = const SizedBox(height: 10);
-
- 
   void submitApplication() {
-
     if (!_formKey.currentState!.validate()) return;
 
     Navigator.push(
@@ -56,7 +42,6 @@ class _ProviderProfessionalInfoScreenState
       ),
     );
   }
-
 
   @override
   void dispose() {
@@ -73,172 +58,173 @@ class _ProviderProfessionalInfoScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-
       body: SafeArea(
         child: SingleChildScrollView(
           child: Form(
             key: _formKey,
-
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 25),
-
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  const SizedBox(height: 30),
 
-                  const SizedBox(height: 35),
-
-           
+            
                   Row(
                     children: [
                       Image.asset(
                         'assets/images/bharosa_icon.png',
-                        width: 40,
-                        height: 40,
+                        width: 42,
+                        height: 42,
                       ),
-
                       const SizedBox(width: 10),
-
-                      const Text(
+                      Text(
                         'Bharosa',
                         style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF2455D6),
+                          fontSize: 20,
+                          fontWeight: FontWeight.w600,
+                          color: bharosaBlue,
                         ),
                       ),
                     ],
                   ),
 
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 35),
 
                   const Text(
                     'Professional Information',
                     style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
+                      fontSize: 26,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black,
                     ),
                   ),
 
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 8),
 
                   const Text(
                     'Tell us about your professional services.',
                     style: TextStyle(
                       fontSize: 14,
-                      color: Colors.grey,
+                      color: Colors.black54,
+                      height: 1.5,
                     ),
                   ),
 
-                  const SizedBox(height: 25),
+                  const SizedBox(height: 30),
 
- 
-                  const Text(
-                    'Service Category',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                    ),
+                  const ProviderFieldLabel(
+                    text: 'Service Category',
                   ),
 
-                  _gap,
+                  const SizedBox(height: 10),
 
                   ProviderTextFormFieldWidget(
                     controller: categoryController,
-                    hintText: 'Enter your service category',
+                    hintText: 'e.g. Plumbing, Electrical, Carpentry',
                     errorText: 'Please enter your service category',
+                    prefixIcon: Icons.home_repair_service_outlined,
                   ),
 
                   const SizedBox(height: 22),
 
-        
-                  const Text(
-                    'Years of Experience',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                    ),
+                  const ProviderFieldLabel(
+                    text: 'Years of Experience',
                   ),
 
-                  _gap,
+                  const SizedBox(height: 10),
 
                   ProviderTextFormFieldWidget(
                     controller: experienceController,
                     hintText: 'Enter years of experience',
                     errorText: 'Please enter your experience',
                     keyboardType: TextInputType.number,
+                    prefixIcon: Icons.work_outline,
                   ),
 
                   const SizedBox(height: 22),
 
-                 
-                  const Text(
-                    'Skills',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                    ),
+                  const ProviderFieldLabel(
+                    text: 'Skills',
                   ),
 
-                  _gap,
+                  const SizedBox(height: 10),
 
                   ProviderTextFormFieldWidget(
                     controller: skillsController,
-                    hintText: 'Enter your skills',
+                    hintText: 'Enter your professional skills',
                     errorText: 'Please enter your skills',
+                    prefixIcon: Icons.handyman_outlined,
                   ),
 
                   const SizedBox(height: 22),
 
-               
-                  const Text(
-                    'Professional Description',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                    ),
+                  const ProviderFieldLabel(
+                    text: 'Professional Description',
                   ),
 
-                  _gap,
+                  const SizedBox(height: 10),
 
                   ProviderTextFormFieldWidget(
                     controller: descriptionController,
                     hintText: 'Describe your professional experience',
                     errorText: 'Please enter your description',
+                    prefixIcon: Icons.description_outlined,
                     maxLines: 4,
                   ),
 
                   const SizedBox(height: 22),
 
-           
-                  const Text(
-                    'Service Location',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                    ),
+                  // Service Location
+                  const ProviderFieldLabel(
+                    text: 'Service Location',
                   ),
 
-                  _gap,
-//
+                  const SizedBox(height: 10),
+
                   ProviderTextFormFieldWidget(
                     controller: locationController,
                     hintText: 'Enter your service location',
                     errorText: 'Please enter your service location',
+                    prefixIcon: Icons.location_on_outlined,
                   ),
 
                   const SizedBox(height: 35),
 
-               
-                  SizedBox(
-                    height: 50,
-                    child: ProviderButtonWidget(
-                      text: 'Submit Application',
-                      onPressed: submitApplication,
-                    ),
+                  // Submit Application Button
+                  ProviderButtonWidget(
+                    text: 'Submit Application',
+                    onPressed: submitApplication,
                   ),
 
-                  const SizedBox(height: 25),
+                  const SizedBox(height: 30),
                 ],
               ),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+
+class ProviderFieldLabel extends StatelessWidget {
+  const ProviderFieldLabel({
+    super.key,
+    required this.text,
+  });
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text,
+      style: const TextStyle(
+        fontSize: 15,
+        fontWeight: FontWeight.w600,
+        color: Colors.black87,
       ),
     );
   }
@@ -259,24 +245,21 @@ class ProviderButtonWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-
+      height: 54,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: const Color(0xFF2455D6),
           foregroundColor: Colors.white,
-
+          elevation: 2,
           textStyle: const TextStyle(
             fontSize: 16,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
-
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(13),
           ),
         ),
-
         onPressed: onPressed,
-
         child: Text(text),
       ),
     );
@@ -290,6 +273,7 @@ class ProviderTextFormFieldWidget extends StatelessWidget {
     required this.controller,
     required this.hintText,
     required this.errorText,
+    required this.prefixIcon,
     this.keyboardType = TextInputType.text,
     this.maxLines = 1,
   });
@@ -297,6 +281,7 @@ class ProviderTextFormFieldWidget extends StatelessWidget {
   final TextEditingController controller;
   final String hintText;
   final String errorText;
+  final IconData prefixIcon;
   final TextInputType keyboardType;
   final int maxLines;
 
@@ -309,28 +294,65 @@ class ProviderTextFormFieldWidget extends StatelessWidget {
 
       decoration: InputDecoration(
         hintText: hintText,
+        hintStyle: const TextStyle(
+          fontSize: 14,
+          color: Colors.black38,
+        ),
 
-        border: OutlineInputBorder(
+        prefixIcon: Icon(
+          prefixIcon,
+          color: Colors.black45,
+          size: 21,
+        ),
+
+        alignLabelWithHint: maxLines > 1,
+
+        filled: true,
+        fillColor: const Color(0xFFF7F8FC),
+
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 15,
+          vertical: 17,
+        ),
+
+        enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(13),
+          borderSide: const BorderSide(
+            color: Color(0xFFE5E7EB),
+          ),
         ),
 
-        enabledBorder: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(13)),
-          borderSide: BorderSide(color: Colors.grey),
-        ),
-
-        focusedBorder: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(13)),
-          borderSide: BorderSide(
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(13),
+          borderSide: const BorderSide(
             color: Color(0xFF2455D6),
+            width: 1.5,
+          ),
+        ),
+
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(13),
+          borderSide: const BorderSide(
+            color: Colors.red,
+          ),
+        ),
+
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(13),
+          borderSide: const BorderSide(
+            color: Colors.red,
+            width: 1.5,
           ),
         ),
       ),
 
-      validator: (value) =>
-          value == null || value.trim().isEmpty
-              ? errorText
-              : null,
+      validator: (value) {
+        if (value == null || value.trim().isEmpty) {
+          return errorText;
+        }
+
+        return null;
+      },
     );
   }
 }
