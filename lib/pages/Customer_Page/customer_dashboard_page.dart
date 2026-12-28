@@ -13,7 +13,7 @@ class CustomerDashboardPage extends StatefulWidget {
 
 class _CustomerDashboardPageState extends State<CustomerDashboardPage> {
   int _selectedIndex = 0;
-
+//
   List<Widget> lstBottomScreen = [
     const HomePage(),
     const ServicePage(),
