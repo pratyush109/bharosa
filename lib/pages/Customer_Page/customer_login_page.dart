@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'customer_signup_page.dart';
 import '../Provider_Page/provider_login_page.dart';
 import 'customer_dashboard_page.dart';
+import '../../../widgets/customer_text_form_field_widget.dart';
+import '../../../widgets/customer_button_widget.dart';
+import '../../../widgets/customer_role_button_widget.dart';
 
 class CustomerLoginPage extends StatefulWidget {
   const CustomerLoginPage({super.key});
@@ -134,11 +137,33 @@ class _CustomerLoginPageState extends State<CustomerLoginPage> {
                     ),
 
                     child: Row(
-                      children: [
-                        Expanded(child: roleButton('Customer')),
-                        Expanded(child: roleButton('Provider')),
-                      ],
-                    ),
+  children: [
+    CustomerRoleButtonWidget(
+      role: 'Customer',
+      isSelected: selectedRole == 'Customer',
+      buttonColor: bharosaBlue,
+      onPressed: () {
+        setState(() {
+          selectedRole = 'Customer';
+        });
+      },
+    ),
+
+    CustomerRoleButtonWidget(
+      role: 'Provider',
+      isSelected: selectedRole == 'Provider',
+      buttonColor: bharosaBlue,
+      onPressed: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const ProviderLoginPage(),
+          ),
+        );
+      },
+    ),
+  ],
+),
                   ),
 
                   const SizedBox(height: 28),
@@ -367,152 +392,3 @@ class _CustomerLoginPageState extends State<CustomerLoginPage> {
 }
 
 
-
-class CustomerTextFormFieldWidget extends StatelessWidget {
-  const CustomerTextFormFieldWidget({
-    super.key,
-    required this.controller,
-    required this.hintText,
-    required this.errorText,
-    required this.keyboardType,
-    required this.prefixIcon,
-    this.isEmail = false,
-    this.isPassword = false,
-    this.isPasswordVisible = false,
-    this.onVisibilityChanged,
-  });
-
-  final TextEditingController controller;
-  final String hintText;
-  final String errorText;
-  final TextInputType keyboardType;
-  final IconData prefixIcon;
-
-  final bool isEmail;
-  final bool isPassword;
-  final bool isPasswordVisible;
-  final VoidCallback? onVisibilityChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return TextFormField(
-      controller: controller,
-      keyboardType: keyboardType,
-
-      obscureText: isPassword && !isPasswordVisible,
-
-      decoration: InputDecoration(
-        hintText: hintText,
-
-        hintStyle: const TextStyle(
-          color: Colors.grey,
-          fontSize: 13,
-        ),
-
-        prefixIcon: Icon(
-          prefixIcon,
-          color: Colors.blueGrey,
-          size: 21,
-        ),
-
-        suffixIcon: isPassword
-            ? IconButton(
-                onPressed: onVisibilityChanged,
-                icon: Icon(
-                  isPasswordVisible
-                      ? Icons.visibility_off_outlined
-                      : Icons.visibility_outlined,
-                  color: Colors.blueGrey,
-                ),
-              )
-            : null,
-
-        filled: true,
-        fillColor: const Color(0xFFF8FAFC),
-
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 15,
-          vertical: 17,
-        ),
-
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(13),
-          borderSide: BorderSide.none,
-        ),
-
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(13),
-          borderSide: const BorderSide(
-            color: Color(0xFFE0E5EC),
-          ),
-        ),
-
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(13),
-          borderSide: const BorderSide(
-            color: Color(0xFF2455D6),
-            width: 1.5,
-          ),
-        ),
-      ),
-
-      validator: (value) {
-        if (value == null || value.trim().isEmpty) {
-          return errorText;
-        }
-
-        if (isEmail &&
-            !RegExp(r'^[^@]+@[^@]+\.[^@]+$')
-                .hasMatch(value.trim())) {
-          return errorText;
-        }
-
-        return null;
-      },
-    );
-  }
-}
-
-
-
-class CustomerButtonWidget extends StatelessWidget {
-  const CustomerButtonWidget({
-    super.key,
-    required this.text,
-    required this.onPressed,
-    required this.buttonColor,
-  });
-
-  final String text;
-  final VoidCallback? onPressed;
-  final Color buttonColor;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: 52,
-
-      child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: buttonColor,
-          foregroundColor: Colors.white,
-          elevation: 2,
-
-          textStyle: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
-
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(13),
-          ),
-        ),
-
-        onPressed: onPressed,
-
-        child: Text(text),
-      ),
-    );
-  }
-}

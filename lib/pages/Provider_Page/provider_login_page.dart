@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'provider_personal_info_page.dart';
 import '../Customer_Page/customer_login_page.dart';
 import '../Provider_Page/provider_dashboard_page.dart';
+import '../../widgets/provider_login_text_form_field_widget.dart';
+import '../../widgets/provider_login_button_widget.dart';
+import '../../../widgets/provider_role_button_widget.dart';
 
 class ProviderLoginPage extends StatefulWidget {
   const ProviderLoginPage({super.key});
@@ -87,7 +90,6 @@ class _ProviderLoginScreenState extends State<ProviderLoginPage> {
 
                   const SizedBox(height: 35),
 
-                  
                   const Text(
                     'Welcome Back!',
                     style: TextStyle(
@@ -108,7 +110,6 @@ class _ProviderLoginScreenState extends State<ProviderLoginPage> {
 
                   const SizedBox(height: 28),
 
-              
                   Container(
                     height: 52,
                     padding: const EdgeInsets.all(5),
@@ -118,15 +119,33 @@ class _ProviderLoginScreenState extends State<ProviderLoginPage> {
                     ),
                     child: Row(
                       children: [
-                        roleButton(context, 'Customer', bharosaBlue),
-                        roleButton(context, 'Provider', bharosaBlue),
+                        ProviderRoleButtonWidget(
+                          role: 'Customer',
+                          isSelected: false,
+                          buttonColor: bharosaBlue,
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    const CustomerLoginPage(),
+                              ),
+                            );
+                          },
+                        ),
+
+                        ProviderRoleButtonWidget(
+                          role: 'Provider',
+                          isSelected: true,
+                          buttonColor: bharosaBlue,
+                          onPressed: () {},
+                        ),
                       ],
                     ),
                   ),
 
                   const SizedBox(height: 30),
 
-                
                   const Text(
                     'Email Address',
                     style: TextStyle(
@@ -137,7 +156,7 @@ class _ProviderLoginScreenState extends State<ProviderLoginPage> {
 
                   const SizedBox(height: 10),
 
-                  ProviderTextFormFieldWidget(
+                  ProviderLoginTextFormFieldWidget(
                     controller: emailController,
                     hintText: 'Enter your email address',
                     errorText: 'Please enter your email address',
@@ -147,7 +166,6 @@ class _ProviderLoginScreenState extends State<ProviderLoginPage> {
 
                   const SizedBox(height: 22),
 
-             
                   const Text(
                     'Password',
                     style: TextStyle(
@@ -158,7 +176,7 @@ class _ProviderLoginScreenState extends State<ProviderLoginPage> {
 
                   const SizedBox(height: 10),
 
-                  ProviderTextFormFieldWidget(
+                  ProviderLoginTextFormFieldWidget(
                     controller: passwordController,
                     hintText: 'Enter your password',
                     errorText: 'Please enter your password',
@@ -172,7 +190,6 @@ class _ProviderLoginScreenState extends State<ProviderLoginPage> {
                     },
                   ),
 
-             
                   Align(
                     alignment: Alignment.centerRight,
                     child: TextButton(
@@ -192,7 +209,7 @@ class _ProviderLoginScreenState extends State<ProviderLoginPage> {
                   SizedBox(
                     width: double.infinity,
                     height: 52,
-                    child: ProviderButtonWidget(
+                    child: ProviderLoginButtonWidget(
                       text: 'Login',
                       onPressed: login,
                     ),
@@ -200,7 +217,6 @@ class _ProviderLoginScreenState extends State<ProviderLoginPage> {
 
                   const SizedBox(height: 25),
 
-              
                   const Row(
                     children: [
                       Expanded(child: Divider()),
@@ -220,7 +236,6 @@ class _ProviderLoginScreenState extends State<ProviderLoginPage> {
 
                   const SizedBox(height: 25),
 
-               
                   SizedBox(
                     width: double.infinity,
                     height: 50,
@@ -250,7 +265,6 @@ class _ProviderLoginScreenState extends State<ProviderLoginPage> {
 
                   const SizedBox(height: 25),
 
-                  
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -292,182 +306,6 @@ class _ProviderLoginScreenState extends State<ProviderLoginPage> {
           ),
         ),
       ),
-    );
-  }
-}
-
-
-Widget roleButton(
-  BuildContext context,
-  String role,
-  Color bharosaBlue,
-) {
-  bool isSelected = role == 'Provider';
-
-  return Expanded(
-    child: ElevatedButton(
-      onPressed: () {
-        if (role == 'Customer') {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => const CustomerLoginPage(),
-            ),
-          );
-        }
-      },
-      style: ElevatedButton.styleFrom(
-        backgroundColor: isSelected ? Colors.white : Colors.transparent,
-        foregroundColor: isSelected ? bharosaBlue : Colors.blueGrey,
-        elevation: 0,
-        shadowColor: Colors.transparent,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-        ),
-      ),
-      child: Text(
-        role,
-        style: const TextStyle(
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    ),
-  );
-}
-
-class ProviderButtonWidget extends StatelessWidget {
-  const ProviderButtonWidget({
-    super.key,
-    required this.text,
-    required this.onPressed,
-  });
-
-  final String text;
-  final VoidCallback? onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF2455D6),
-          foregroundColor: Colors.white,
-          elevation: 3,
-          textStyle: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(13),
-          ),
-        ),
-        onPressed: onPressed,
-        child: Text(text),
-      ),
-    );
-  }
-}
-
-class ProviderTextFormFieldWidget extends StatelessWidget {
-  const ProviderTextFormFieldWidget({
-    super.key,
-    required this.controller,
-    required this.hintText,
-    required this.errorText,
-    this.keyboardType = TextInputType.text,
-    this.prefixIcon,
-    this.isPassword = false,
-    this.isPasswordVisible = false,
-    this.onVisibilityChanged,
-  });
-
-  final TextEditingController controller;
-  final String hintText;
-  final String errorText;
-  final TextInputType keyboardType;
-  final IconData? prefixIcon;
-  final bool isPassword;
-  final bool isPasswordVisible;
-  final ValueChanged<bool>? onVisibilityChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return TextFormField(
-      controller: controller,
-      keyboardType: keyboardType,
-      obscureText: isPassword && !isPasswordVisible,
-
-      decoration: InputDecoration(
-        hintText: hintText,
-        hintStyle: const TextStyle(
-          fontSize: 13,
-          color: Colors.black38,
-        ),
-        filled: true,
-        fillColor: const Color(0xFFF8FAFC),
-
-        prefixIcon: Icon(
-          prefixIcon,
-          color: Colors.blueGrey,
-        ),
-
-        suffixIcon: isPassword
-            ? IconButton(
-                onPressed: () {
-                  onVisibilityChanged?.call(!isPasswordVisible);
-                },
-                icon: Icon(
-                  isPasswordVisible
-                      ? Icons.visibility_outlined
-                      : Icons.visibility_off_outlined,
-                  color: Colors.blueGrey,
-                ),
-              )
-            : null,
-
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 17,
-        ),
-
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(13),
-          borderSide: const BorderSide(
-            color: Color(0xFFE0E5EC),
-          ),
-        ),
-
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(13),
-          borderSide: const BorderSide(
-            color: Color(0xFF2455D6),
-            width: 1.5,
-          ),
-        ),
-
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(13),
-          borderSide: const BorderSide(
-            color: Colors.red,
-          ),
-        ),
-
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(13),
-          borderSide: const BorderSide(
-            color: Colors.red,
-          ),
-        ),
-      ),
-
-      validator: (value) {
-        if (value == null || value.trim().isEmpty) {
-          return errorText;
-        }
-
-        return null;
-      },
     );
   }
 }
